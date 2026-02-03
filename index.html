@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Asset Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 Home Asset Management</h1>
+            <p class="subtitle">Track and manage all your household assets</p>
+        </header>
+
+        <main>
+            <!-- Add Asset Form -->
+            <section class="card" id="addAssetSection" style="display: none;">
+                <h2>Add New Asset</h2>
+                <form id="addAssetForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assetName">Asset Name *</label>
+                            <input type="text" id="assetName" required placeholder="e.g., Refrigerator">
+                        </div>
+                        <div class="form-group">
+                            <label for="assetCategory">Category *</label>
+                            <select id="assetCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Appliances">Appliances</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Tools">Tools</option>
+                                <option value="Vehicles">Vehicles</option>
+                                <option value="Jewelry">Jewelry</option>
+                                <option value="Art & Collectibles">Art & Collectibles</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assetLocation">Location</label>
+                            <input type="text" id="assetLocation" placeholder="e.g., Kitchen, Living Room">
+                        </div>
+                        <div class="form-group">
+                            <label for="assetSerialNumber">Serial Number</label>
+                            <input type="text" id="assetSerialNumber" placeholder="Optional">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assetPurchaseDate">Purchase Date</label>
+                            <input type="date" id="assetPurchaseDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="assetPurchasePrice">Purchase Price</label>
+                            <input type="number" id="assetPurchasePrice" step="0.01" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="assetWarrantyExpiry">Warranty Expiry Date</label>
+                        <input type="date" id="assetWarrantyExpiry">
+                    </div>
+                    <div class="form-group">
+                        <label for="assetNotes">Notes</label>
+                        <textarea id="assetNotes" rows="3" placeholder="Additional information..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Asset</button>
+                </form>
+            </section>
+
+            <!-- Search and Filter -->
+            <section class="card">
+                <h2>Search & Filter</h2>
+                <div class="search-filter-row">
+                    <div class="form-group">
+                        <input type="text" id="searchInput" placeholder="Search by name, category, or location...">
+                    </div>
+                    <div class="form-group">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Appliances">Appliances</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Tools">Tools</option>
+                            <option value="Vehicles">Vehicles</option>
+                            <option value="Jewelry">Jewelry</option>
+                            <option value="Art & Collectibles">Art & Collectibles</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="clearFilters">Clear</button>
+                </div>
+            </section>
+
+            <!-- Assets List -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>My Assets</h2>
+                    <div class="section-header-actions">
+                        <button type="button" class="btn btn-primary" id="toggleAddAssetBtn">+ Add New Asset</button>
+                        <span id="assetCount" class="badge">0 assets</span>
+                    </div>
+                </div>
+                <div id="assetsList" class="assets-grid">
+                    <p class="empty-state">No assets added yet. Add your first asset above!</p>
+                </div>
+            </section>
+
+            <!-- Scheduled Maintenance -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>🔧 Scheduled Maintenance</h2>
+                    <span id="scheduledCount" class="badge">0 scheduled</span>
+                </div>
+                <div id="scheduledMaintenanceList" class="maintenance-list">
+                    <p class="empty-state">No scheduled maintenance. Schedule maintenance from asset cards!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Schedule Maintenance Modal -->
+    <div id="scheduleMaintenanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule Maintenance</h2>
+                <button class="modal-close" id="closeScheduleModal">&times;</button>
+            </div>
+            <form id="scheduleMaintenanceForm">
+                <input type="hidden" id="scheduleAssetId">
+                <div class="form-group">
+                    <label for="maintenanceTask">Maintenance Task *</label>
+                    <input type="text" id="maintenanceTask" required placeholder="e.g., Oil change, Filter replacement">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="maintenanceScheduledDate">Scheduled Date *</label>
+                        <input type="date" id="maintenanceScheduledDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="maintenanceRecurrence">Recurrence</label>
+                        <select id="maintenanceRecurrence">
+                            <option value="none">None</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="quarterly">Quarterly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="maintenanceNotes">Notes</label>
+                    <textarea id="maintenanceNotes" rows="3" placeholder="Additional information about this maintenance..."></textarea>
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Schedule Maintenance</button>
+                    <button type="button" class="btn btn-secondary" id="cancelSchedule">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Complete Maintenance Modal -->
+    <div id="completeMaintenanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete Maintenance</h2>
+                <button class="modal-close" id="closeCompleteModal">&times;</button>
+            </div>
+            <form id="completeMaintenanceForm" enctype="multipart/form-data">
+                <input type="hidden" id="completeMaintenanceId">
+                <div class="form-group">
+                    <div><strong>Task:</strong> <span id="completeTaskName"></span></div>
+                </div>
+                <div class="form-group">
+                    <div><strong>Scheduled Date:</strong> <span id="completeScheduledDate"></span></div>
+                </div>
+                <div class="form-group">
+                    <label for="completedNotes">Completion Notes</label>
+                    <textarea id="completedNotes" rows="3" placeholder="Notes about the completed maintenance..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="maintenanceDocuments">Upload Documents (Optional)</label>
+                    <input type="file" id="maintenanceDocuments" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                    <small class="form-hint">You can upload receipts, invoices, photos, etc. (Max 5 files, 10MB each)</small>
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Mark as Completed</button>
+                    <button type="button" class="btn btn-secondary" id="cancelComplete">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Maintenance History Modal -->
+    <div id="viewMaintenanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Maintenance History</h2>
+                <button class="modal-close" id="closeViewModal">&times;</button>
+            </div>
+            <div id="maintenanceHistoryContent">
+                <p class="empty-state">Loading maintenance history...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Asset Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Asset</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="editAssetForm">
+                <input type="hidden" id="editAssetId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editAssetName">Asset Name *</label>
+                        <input type="text" id="editAssetName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editAssetCategory">Category *</label>
+                        <select id="editAssetCategory" required>
+                            <option value="Appliances">Appliances</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Tools">Tools</option>
+                            <option value="Vehicles">Vehicles</option>
+                            <option value="Jewelry">Jewelry</option>
+                            <option value="Art & Collectibles">Art & Collectibles</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editAssetLocation">Location</label>
+                        <input type="text" id="editAssetLocation">
+                    </div>
+                    <div class="form-group">
+                        <label for="editAssetSerialNumber">Serial Number</label>
+                        <input type="text" id="editAssetSerialNumber">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editAssetPurchaseDate">Purchase Date</label>
+                        <input type="date" id="editAssetPurchaseDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="editAssetPurchasePrice">Purchase Price</label>
+                        <input type="number" id="editAssetPurchasePrice" step="0.01">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editAssetWarrantyExpiry">Warranty Expiry Date</label>
+                    <input type="date" id="editAssetWarrantyExpiry">
+                </div>
+                <div class="form-group">
+                    <label for="editAssetNotes">Notes</label>
+                    <textarea id="editAssetNotes" rows="3"></textarea>
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

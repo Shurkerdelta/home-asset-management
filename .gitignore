@@ -1,0 +1,6 @@
+node_modules/
+test-data.json
+test-uploads/
+coverage/
+*.log
+.DS_Store

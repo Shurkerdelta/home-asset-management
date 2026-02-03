@@ -1,0 +1,131 @@
+{
+  "assets": [
+    {
+      "id": "1770143346793",
+      "name": "Rav4",
+      "category": "Vehicles",
+      "location": "Car port",
+      "purchaseDate": "2024-10-07",
+      "purchasePrice": "20000",
+      "warrantyExpiry": "",
+      "serialNumber": "",
+      "notes": "",
+      "dateAdded": "2026-02-03T18:29:06.793Z",
+      "lastUpdated": "2026-02-03T18:29:06.793Z"
+    }
+  ],
+  "maintenance": [
+    {
+      "id": "1770144693859",
+      "assetId": "1770143346793",
+      "task": "Monthly Clean",
+      "scheduledDate": "2026-02-04",
+      "notes": "",
+      "recurrence": "monthly",
+      "status": "completed",
+      "completedDate": "2026-02-03T18:52:20.476Z",
+      "completedNotes": "",
+      "documents": [],
+      "dateCreated": "2026-02-03T18:51:33.859Z",
+      "lastUpdated": "2026-02-03T18:52:20.476Z"
+    },
+    {
+      "id": "1770144759447",
+      "assetId": "1770143346793",
+      "task": "Monthly Clean",
+      "scheduledDate": "2026-02-04",
+      "notes": "",
+      "recurrence": "monthly",
+      "status": "completed",
+      "completedDate": "2026-02-03T18:53:32.653Z",
+      "completedNotes": "",
+      "documents": [],
+      "dateCreated": "2026-02-03T18:52:39.447Z",
+      "lastUpdated": "2026-02-03T18:53:32.653Z"
+    },
+    {
+      "id": "1770144790765",
+      "assetId": "1770143346793",
+      "task": "Test",
+      "scheduledDate": "2026-02-17",
+      "notes": "",
+      "recurrence": "none",
+      "status": "completed",
+      "completedDate": "2026-02-03T18:53:41.355Z",
+      "completedNotes": "",
+      "documents": [],
+      "dateCreated": "2026-02-03T18:53:10.765Z",
+      "lastUpdated": "2026-02-03T18:53:41.355Z"
+    },
+    {
+      "id": "1770145202033",
+      "assetId": "1770143346793",
+      "task": "Test",
+      "scheduledDate": "2026-02-17",
+      "notes": "",
+      "recurrence": "none",
+      "status": "completed",
+      "completedDate": "2026-02-03T19:02:18.969Z",
+      "completedNotes": "",
+      "documents": [],
+      "dateCreated": "2026-02-03T19:00:02.033Z",
+      "lastUpdated": "2026-02-03T19:02:18.969Z"
+    },
+    {
+      "id": "1770145494250",
+      "assetId": "1770143346793",
+      "task": "Oil Change",
+      "scheduledDate": "2026-02-04",
+      "notes": "",
+      "recurrence": "quarterly",
+      "status": "completed",
+      "completedDate": "2026-02-03T19:05:00.601Z",
+      "completedNotes": "",
+      "documents": [],
+      "dateCreated": "2026-02-03T19:04:54.250Z",
+      "lastUpdated": "2026-02-03T19:05:00.601Z"
+    },
+    {
+      "id": "1770145500601",
+      "assetId": "1770143346793",
+      "task": "Oil Change",
+      "scheduledDate": "2026-05-03",
+      "notes": "",
+      "recurrence": "quarterly",
+      "status": "completed",
+      "completedDate": "2026-02-03T19:07:14.507Z",
+      "completedNotes": "",
+      "documents": [],
+      "dateCreated": "2026-02-03T19:05:00.601Z",
+      "lastUpdated": "2026-02-03T19:07:14.507Z"
+    },
+    {
+      "id": "1770145634507",
+      "assetId": "1770143346793",
+      "task": "Oil Change",
+      "scheduledDate": "2026-08-03",
+      "notes": "",
+      "recurrence": "quarterly",
+      "status": "scheduled",
+      "completedDate": "",
+      "completedNotes": "",
+      "documents": [],
+      "dateCreated": "2026-02-03T19:07:14.507Z",
+      "lastUpdated": "2026-02-03T19:07:14.507Z"
+    },
+    {
+      "id": "1770145656052",
+      "assetId": "1770143346793",
+      "task": "Monthly Clean",
+      "scheduledDate": "2026-02-13",
+      "notes": "",
+      "recurrence": "monthly",
+      "status": "scheduled",
+      "completedDate": "",
+      "completedNotes": "",
+      "documents": [],
+      "dateCreated": "2026-02-03T19:07:36.052Z",
+      "lastUpdated": "2026-02-03T19:07:36.052Z"
+    }
+  ]
+}
